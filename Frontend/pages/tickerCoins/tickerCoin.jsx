@@ -1,6 +1,6 @@
 import React, { useContext } from "react";
 import { CoinContext } from "../../context/coinContext";
-import { useCoins } from "../../src/hooks/UseCoin";
+import { useCoins } from "../../src/hooks/UseCoins";
 
 const TickerCoin = ({ light }) => {
   const { currency } = useContext(CoinContext);

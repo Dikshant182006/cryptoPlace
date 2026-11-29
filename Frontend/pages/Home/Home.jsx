@@ -4,7 +4,7 @@ import chatgpt from "../../src/assets/chatgpt.svg";
 import gemini from "../../src/assets/gemini.svg";
 import claude from "../../src/assets/claude.svg";
 import useDebounce from "../../modules/shared/Hooks/useDebounceHook";
-import { useCoins } from "../../src/hooks/UseCoin";
+import { useCoins } from "../../src/hooks/UseCoins";
 import { Pagination, DataTable, FearGreedIndex } from "../../src/components";
 
 const EMPTY_COINS = [];

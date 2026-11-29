@@ -5,7 +5,7 @@ export const UseChart = (
     coinId,
     currency,
     days = 10,
-    interval = daily,
+    interval = "daily",
 ) => {
     return useQuery({
         queryKey: ["coinChart", coinId, currency, days, interval],

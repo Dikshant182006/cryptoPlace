@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { CoinContext } from "../../context/coinContext";
 import { NavLink } from "react-router-dom";
 import { useGlobal } from "../../src/hooks/UseGlobal";
-import { useCoins } from "../../src/hooks/UseCoin";
+import { useCoins } from "../../src/hooks/UseCoins";
 import { DataTable, Pagination } from "../../src/components";
 import { useFavorites } from "../../src/hooks/UseFavorites";
 import { addFavorite, removeFavorite } from "../../src/api/FavoriteApi";

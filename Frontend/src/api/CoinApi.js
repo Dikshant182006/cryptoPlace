@@ -1,30 +1,13 @@
-import { API_URL } from "../config"
+import { API_URL } from "../config";
 
-export const fetchCoins = async (
-    currency,
-    page = 1,
-    perPage = 6,
+export const fetchCoinDetails = async (
+    coinId,
 ) => {
-    const response = await fetch(
-        `${API_URL}/api/coins?currency=${currency}&page=${page}&per_page=${perPage}`
-    );
+    const response = await fetch(`${API_URL}/api/coins/${coinId}`);
 
     if(!response.ok) {
-        throw new Error("Failed to fetch coin");
+        throw new Error(`Failed to fetch coin details: ${response.status}`);
     }
 
     return response.json();
-}
-
-export const fetchGlobal = async (currency) => {
-    const response = await fetch(
-        `${API_URL}/api/global?currency=${currency}`
-    )
-
-    if(!response.ok) {
-        throw new Error(`Failed to fetch global data: ${response.status}`);
-    }
-
-    const data = await response.json();
-    return data.data || data;
 }
