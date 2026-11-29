@@ -1,17 +1,22 @@
 import { useState, useEffect, useContext } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { CoinContext } from "../../context/coinContext";
 import LineChart from "../../src/linkChart/LineChart";
 import { API_URL } from "../../src/config";
+import { UseChart } from "../../src/hooks/UseChart";
 
 const Coin = () => {
   const { coinId } = useParams();
 
   const [coinDetails, setCoinDetails] = useState(null);
-  const [historicalData, setHistoricalData] = useState(null);
 
   const navigate = useNavigate();
   const { currency } = useContext(CoinContext);
+  const {
+    data: historicalData,
+    isLoading: isChartLoading,
+    error: chartError,
+  } = UseChart(coinId, currency.name, 10, "daily");
 
   useEffect(() => {
     const handleEsc = (e) => {
@@ -50,35 +55,12 @@ const Coin = () => {
       }
     }
 
-    async function fetchHistoricalData() {
-      try {
-        const response = await fetch(
-          `${API_URL}/api/coins/${coinId}/chart?currency=${currency.name}&days=10&interval=daily`
-        );
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-
-        const data = await response.json();
-
-        if (!ignore) {
-          setHistoricalData(data);
-        }
-      } catch (error) {
-        if (!ignore) {
-          console.error("Historical data error:", error.message);
-        }
-      }
-    }
-
     fetchCoinDetails();
-    fetchHistoricalData();
 
     return () => {
       ignore = true;
     };
-  }, [coinId, currency.name]);
+  }, [coinId]);
 
   if (coinDetails && historicalData) {
     return (
@@ -99,6 +81,21 @@ const Coin = () => {
         </div>
       </div>
     );
+  }
+  if (!coinDetails || isChartLoading) {
+    return (
+      <div className="spinner flex justify-center items-center h-[77vh]">
+        <div className="spin border-2 p-5 rounded-3xl mr-5"></div>
+      </div>
+    );
+  }
+
+  if (chartError) {
+    return <p className="text-white">Error: {chartError.message}</p>;
+  }
+
+  if (!historicalData?.prices?.length) {
+    return <p className="text-white">No chart data available.</p>;
   }
 
   return (
