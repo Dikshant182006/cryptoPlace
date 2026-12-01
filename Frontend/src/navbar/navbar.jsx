@@ -14,6 +14,7 @@ function Navbar({ light, setLight, user, setUser }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const searchInputRef = useRef(null);
   const profileRef = useRef(null);
   const searchContainerRef = useRef(null);
@@ -57,6 +58,36 @@ function Navbar({ light, setLight, user, setUser }) {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  const handleSearchKeyDown = (e) => {
+    if (!searchFocused || searchResults.length === 0) return;
+
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+
+      setSearchFocused((prev) => {
+        (prev + 1 + searchResults.length) % searchResults.length;
+      })
+    }
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+
+      setSearchFocused((prev) => {
+        (prev - 1 + searchResults.length) % searchResults.length;
+      })
+    }
+
+    if (e.key === "Enter") {
+      e.preventDefault();
+
+      const selectedCoin = searchResults[searchFocused];
+
+      if (selectedCoin) {
+        handleSelectCoin(selectedCoin.id);
+      }
+    }
+  }
 
   // Click outside listener for dropdowns
   useEffect(() => {
@@ -214,6 +245,7 @@ function Navbar({ light, setLight, user, setUser }) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setSearchFocused(true)}
+                onKeyDown={handleSearchKeyDown}
                 placeholder="Search coin, pair, or contract... [Ctrl + K]"
                 className="w-full py-2 bg-transparent text-xs sm:text-sm outline-none placeholder:text-gray-500"
               />
@@ -251,13 +283,18 @@ function Navbar({ light, setLight, user, setUser }) {
                   Matching Cryptocurrencies
                 </div>
                 <div className="space-y-1">
-                  {searchResults.map((coin) => (
+                  {searchResults.map((coin, index) => (
                     <div
                       key={coin.id}
                       onClick={() => handleSelectCoin(coin.id)}
-                      className={`flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition ${light
-                        ? "hover:bg-gray-100 text-gray-900"
-                        : "hover:bg-white/[0.06] text-white"
+                      onMouseEnter={() => setSelectedIndex(index)}
+                      className={`flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition ${selectedIndex === index
+                          ? light
+                            ? "bg-gray-100 text-gray-900"
+                            : "bg-white/[0.10] text-white"
+                          : light
+                            ? "hover:bg-gray-100 text-gray-900"
+                            : "hover:bg-white/[0.06] text-white"
                         }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -477,35 +514,35 @@ function Navbar({ light, setLight, user, setUser }) {
             {/* Modal gradient header strip */}
             <div className="h-1 w-full bg-gradient-to-r from-red-500 via-orange-500 to-red-600" />
             <div className="p-6">
-            <div className="flex items-center gap-3 mb-1">
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${light ? "bg-red-50 text-red-500" : "bg-red-500/10 text-red-400"}`}>
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                  <polyline points="16 17 21 12 16 7" />
-                  <line x1="21" y1="12" x2="9" y2="12" />
-                </svg>
+              <div className="flex items-center gap-3 mb-1">
+                <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${light ? "bg-red-50 text-red-500" : "bg-red-500/10 text-red-400"}`}>
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                  </svg>
+                </div>
+                <h2 className="text-xl font-bold">Confirm Logout</h2>
               </div>
-              <h2 className="text-xl font-bold">Confirm Logout</h2>
-            </div>
-            <p className="mt-3 text-sm opacity-75">
-              Are you sure you want to log out of Cryptoplace?
-            </p>
+              <p className="mt-3 text-sm opacity-75">
+                Are you sure you want to log out of Cryptoplace?
+              </p>
 
-            <div className="mt-6 flex justify-end gap-3">
-              <button
-                onClick={() => setLogoutDialogOpen(false)}
-                className={`rounded-xl border px-4 py-2 text-sm font-medium cursor-pointer transition-all hover:scale-[1.02] active:scale-95 ${light ? "border-gray-300 hover:bg-gray-100" : "border-white/10 hover:bg-white/[0.06]"}`}
-              >
-                Cancel
-              </button>
+              <div className="mt-6 flex justify-end gap-3">
+                <button
+                  onClick={() => setLogoutDialogOpen(false)}
+                  className={`rounded-xl border px-4 py-2 text-sm font-medium cursor-pointer transition-all hover:scale-[1.02] active:scale-95 ${light ? "border-gray-300 hover:bg-gray-100" : "border-white/10 hover:bg-white/[0.06]"}`}
+                >
+                  Cancel
+                </button>
 
-              <button
-                onClick={handleLogout}
-                className="rounded-xl bg-gradient-to-r from-red-600 to-red-500 px-4 py-2 text-sm font-semibold cursor-pointer text-white hover:from-red-500 hover:to-red-400 transition-all hover:scale-[1.02] active:scale-95 shadow-[0_4px_14px_rgba(220,38,38,0.35)]"
-              >
-                Yes, Logout
-              </button>
-            </div>
+                <button
+                  onClick={handleLogout}
+                  className="rounded-xl bg-gradient-to-r from-red-600 to-red-500 px-4 py-2 text-sm font-semibold cursor-pointer text-white hover:from-red-500 hover:to-red-400 transition-all hover:scale-[1.02] active:scale-95 shadow-[0_4px_14px_rgba(220,38,38,0.35)]"
+                >
+                  Yes, Logout
+                </button>
+              </div>
             </div>
           </div>
         </div>
