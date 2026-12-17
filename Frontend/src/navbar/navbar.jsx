@@ -65,7 +65,7 @@ function Navbar({ light, setLight, user, setUser }) {
     if (e.key === "ArrowUp") {
       e.preventDefault();
 
-      setSelectedIndex((prev) => 
+      setSelectedIndex((prev) =>
         (prev - 1 + searchResults.length) % searchResults.length
       );
     }
@@ -73,7 +73,7 @@ function Navbar({ light, setLight, user, setUser }) {
     if (e.key === "ArrowDown") {
       e.preventDefault();
 
-      setSelectedIndex((prev) => 
+      setSelectedIndex((prev) =>
         (prev + 1) % searchResults.length
       );
     }
@@ -88,10 +88,6 @@ function Navbar({ light, setLight, user, setUser }) {
       }
     }
   }
-
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [debouncedHook]);
 
   // Click outside listener for dropdowns
   useEffect(() => {
@@ -247,7 +243,10 @@ function Navbar({ light, setLight, user, setUser }) {
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setSearchFocused(0);
+                }}
                 onFocus={() => setSearchFocused(true)}
                 onKeyDown={handleSearchKeyDown}
                 placeholder="Search coin, pair, or contract... [Ctrl + K]"
