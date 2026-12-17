@@ -65,29 +65,33 @@ function Navbar({ light, setLight, user, setUser }) {
     if (e.key === "ArrowUp") {
       e.preventDefault();
 
-      setSearchFocused((prev) => {
-        (prev + 1 + searchResults.length) % searchResults.length;
-      })
+      setSelectedIndex((prev) => 
+        (prev - 1 + searchResults.length) % searchResults.length
+      );
     }
 
     if (e.key === "ArrowDown") {
       e.preventDefault();
 
-      setSearchFocused((prev) => {
-        (prev - 1 + searchResults.length) % searchResults.length;
-      })
+      setSelectedIndex((prev) => 
+        (prev + 1) % searchResults.length
+      );
     }
 
     if (e.key === "Enter") {
       e.preventDefault();
 
-      const selectedCoin = searchResults[searchFocused];
+      const selectedCoin = searchResults[selectedIndex];
 
       if (selectedCoin) {
         handleSelectCoin(selectedCoin.id);
       }
     }
   }
+
+  useEffect(() => {
+    setSelectedIndex(0);
+  }, [debouncedHook]);
 
   // Click outside listener for dropdowns
   useEffect(() => {
@@ -289,12 +293,12 @@ function Navbar({ light, setLight, user, setUser }) {
                       onClick={() => handleSelectCoin(coin.id)}
                       onMouseEnter={() => setSelectedIndex(index)}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl cursor-pointer transition ${selectedIndex === index
-                          ? light
-                            ? "bg-gray-100 text-gray-900"
-                            : "bg-white/[0.10] text-white"
-                          : light
-                            ? "hover:bg-gray-100 text-gray-900"
-                            : "hover:bg-white/[0.06] text-white"
+                        ? light
+                          ? "bg-gray-100 text-gray-900"
+                          : "bg-white/[0.10] text-white"
+                        : light
+                          ? "hover:bg-gray-100 text-gray-900"
+                          : "hover:bg-white/[0.06] text-white"
                         }`}
                     >
                       <div className="flex items-center gap-2.5">
