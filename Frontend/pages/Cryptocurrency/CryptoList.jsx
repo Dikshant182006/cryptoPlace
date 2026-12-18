@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { CoinContext } from "../../context/coinContext";
 import { NavLink } from "react-router-dom";
 import { useGlobal } from "../../src/hooks/UseGlobal";
-import { useCoins } from "../../src/hooks/UseCoin";
+import { useCoins } from "../../src/hooks/UseCoins";
 import { DataTable, Pagination } from "../../src/components";
 import { useFavorites } from "../../src/hooks/UseFavorites";
 import { addFavorite, removeFavorite } from "../../src/api/FavoriteApi";
@@ -15,7 +15,7 @@ const CryptoList = ({ light }) => {
   const queryClient = useQueryClient();
 
   const textMain = light ? "text-black/70" : "text-white/60";
-  const itemsPerPage = 6;
+  const itemsPerPage = 10;
 
   const {
     data: favoriteData,
@@ -237,7 +237,7 @@ const CryptoList = ({ light }) => {
           </div>
         </div>
 
-        <div className="market-cap flex flex-col md:flex-row gap-4 md:gap-7 justify-center mt-8 px-4">
+        <div className="market-cap flex flex-col md:flex-row gap-4 md:gap-7 justify-center mt-10 px-4">
           <div
             className={`w-full md:w-[30vw] lg:w-[27vw] min-h-[120px] text-white/70 rounded-lg p-4 ${marketCapChange > 0
               ? "bg-green-950"

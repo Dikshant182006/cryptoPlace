@@ -1,19 +1,13 @@
-// Bridge between the react and fetchCoins
+import { useQuery } from "@tanstack/react-query"
+import { fetchCoinDetails } from "../api/CoinApi"
 
-import { useQuery } from "@tanstack/react-query";
-import { fetchCoins } from "../api/CoinApi";
-
-export const useCoins = (
-  currency,
-  page = 1,
-  perPage = 6,
+export const useCoin = (
+    coinId,
 ) => {
-  return useQuery({
-    queryKey: ["coins", currency, page, perPage],
-    queryFn: () => fetchCoins(
-      currency,
-      page,
-      perPage,
-    ),
-  });
-};
+    return useQuery({
+        queryKey: ["coinDetails", coinId],
+        queryFn: () => fetchCoinDetails(
+            coinId,
+        )
+    })
+}
