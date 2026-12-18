@@ -1,4 +1,4 @@
-import React, { useContext, useState, useEffect, useRef } from "react";
+import { useContext, useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CoinContext } from "../../context/coinContext";
 import { useCoins } from "../hooks/UseCoins";
@@ -245,7 +245,7 @@ function Navbar({ light, setLight, user, setUser }) {
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
-                  setSearchFocused(0);
+                  setSelectedIndex(0);
                 }}
                 onFocus={() => setSearchFocused(true)}
                 onKeyDown={handleSearchKeyDown}

@@ -15,7 +15,7 @@ const CryptoList = ({ light }) => {
   const queryClient = useQueryClient();
 
   const textMain = light ? "text-black/70" : "text-white/60";
-  const itemsPerPage = 6;
+  const itemsPerPage = 10;
 
   const {
     data: favoriteData,
